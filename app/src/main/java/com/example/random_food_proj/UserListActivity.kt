@@ -137,6 +137,7 @@ class UserListActivity : AppCompatActivity() {
                 val intent = Intent(this, ResultRandomActivity::class.java)
                 intent.putExtra("mode", "RANDOM_LIST")
                 intent.putExtra("category", userList.name)
+                intent.putExtra("icon", userList.icon)
                 intent.putStringArrayListExtra("selected_foods", ArrayList(userList.items))
                 startActivity(intent)
             }

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF3E6">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="120dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/b1"/>
+
+            <ImageView
+                android:id="@+id/icBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_margin="40dp"
+                android:src="@drawable/ic_back1"
+                android:layout_gravity="start|top"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="MY Menu"
+                android:textColor="#000"
+                android:textSize="24sp"
+                android:textStyle="bold"/>
+        </FrameLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- เลือกไอคอน -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="เลือกไอคอน"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp"/>
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="20dp">
+
+                    <LinearLayout
+                        android:id="@+id/iconContainer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="4dp">
+
+                        <ImageView
+                            android:id="@+id/iconNoodle"
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/noodle"
+                            android:padding="8dp"
+                            android:background="@drawable/bg_icon_selected"
+                            android:layout_marginEnd="8dp"/>
+
+                        <ImageView
+                            android:id="@+id/iconKfc"
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/kfc"
+                            android:padding="8dp"
+                            android:background="@drawable/bg_icon_normal"
+                            android:layout_marginEnd="8dp"/>
+
+                        <ImageView
+                            android:id="@+id/iconPizza"
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/pizza"
+                            android:padding="8dp"
+                            android:background="@drawable/bg_icon_normal"
+                            android:layout_marginEnd="8dp"/>
+
+                        <ImageView
+                            android:id="@+id/iconRice"
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/rice"
+                            android:padding="8dp"
+                            android:background="@drawable/bg_icon_normal"
+                            android:layout_marginEnd="8dp"/>
+
+                        <ImageView
+                            android:id="@+id/iconSpaghetti"
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/spaghetti"
+                            android:padding="8dp"
+                            android:background="@drawable/bg_icon_normal"
+                            android:layout_marginEnd="8dp"/>
+
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <!-- ชื่อลิส -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ชื่อลิสต์"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp"/>
+
+                <EditText
+                    android:id="@+id/etListName"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:hint="ชื่อลิสต์"
+                    android:background="@drawable/bg_input_field"
+                    android:paddingHorizontal="16dp"
+                    android:textSize="16sp"
+                    android:layout_marginBottom="20dp"/>
+
+                <!-- รายการ -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="รายการ"
+                        android:textSize="16sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:id="@+id/txtItemCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="อย่างน้อย 2 รายการ"
+                        android:textSize="12sp"
+                        android:textColor="#999"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/itemContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="12dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAddItem"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="+ เพิ่มรายการ"
+                    android:textColor="#888"
+                    android:backgroundTint="#E0E0E0"
+                    app:cornerRadius="24dp"
+                    android:layout_marginBottom="20dp"/>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_margin="16dp"
+            android:text="บันทึกเมนู"
+            android:textColor="#fff"
+            android:textSize="18sp"
+            android:backgroundTint="#E08A5B"
+            app:cornerRadius="28dp"/>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

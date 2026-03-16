@@ -1,31 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFF3E6"
-    tools:context=".MymenuList" >
+    android:background="#FFF3E6">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/bottomBar">
 
+        <!-- Header -->
         <FrameLayout
-            android:id="@+id/frameLayout"
             android:layout_width="match_parent"
-            android:layout_height="120dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            android:layout_height="120dp">
 
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:scaleType="centerCrop"
-                android:src="@drawable/b1" />
+                android:src="@drawable/b1"/>
 
             <TextView
                 android:layout_width="match_parent"
@@ -34,19 +32,15 @@
                 android:text="MY Menu"
                 android:textColor="#000"
                 android:textSize="28sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"/>
         </FrameLayout>
 
         <!-- Tabs -->
         <LinearLayout
-            android:id="@+id/linearLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:padding="10dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/frameLayout">
+            android:padding="10dp">
 
             <Button
                 android:id="@+id/btnMenu"
@@ -54,7 +48,7 @@
                 android:layout_height="48dp"
                 android:backgroundTint="#E08A5B"
                 android:text="เมนูของคุณ"
-                android:textColor="#000" />
+                android:textColor="#000"/>
 
             <Button
                 android:id="@+id/btnFavorite"
@@ -62,7 +56,7 @@
                 android:layout_height="48dp"
                 android:layout_marginStart="5dp"
                 android:backgroundTint="#DDD"
-                android:text="รายการโปรด" />
+                android:text="รายการโปรด"/>
 
             <Button
                 android:id="@+id/btnHistory"
@@ -70,30 +64,72 @@
                 android:layout_height="48dp"
                 android:layout_marginStart="5dp"
                 android:backgroundTint="#DDD"
-                android:text="ประวัติ" />
+                android:text="ประวัติ"/>
         </LinearLayout>
-        <!-- Title -->
+
+        <!-- Section title -->
         <TextView
+            android:id="@+id/txtSectionTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_margin="15dp"
-            android:layout_marginTop="12dp"
             android:text="ลิสต์ของคุณ"
             android:textSize="18sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/linearLayout" />
+            android:textStyle="bold"/>
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerMenu"
+        <!-- Tab: เมนูของคุณ -->
+        <ScrollView
+            android:id="@+id/scrollMenu"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/menuContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="10dp"/>
+
+        </ScrollView>
+
+        <!-- Tab: รายการโปรด -->
+        <ScrollView
+            android:id="@+id/scrollFavorite"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:padding="10dp"/>
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/favoriteContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="10dp"/>
+
+        </ScrollView>
+
+        <!-- Tab: ประวัติ -->
+        <ScrollView
+            android:id="@+id/scrollHistory"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/historyContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="10dp"/>
+
+        </ScrollView>
 
     </LinearLayout>
 
-    <!-- Bottom Bar แบบง่าย -->
+    <!-- Bottom Bar -->
     <LinearLayout
         android:id="@+id/bottomBar"
         android:layout_width="0dp"
@@ -111,32 +147,26 @@
             android:layout_width="28dp"
             android:layout_height="28dp"
             android:layout_weight="1"
-            android:src="@drawable/ic_home"
-            />
+            android:src="@drawable/ic_home"/>
 
-        <Space
-            android:layout_width="60dp"
-            android:layout_height="wrap_content" />
+        <Space android:layout_width="60dp" android:layout_height="wrap_content"/>
 
         <ImageView
             android:id="@+id/btnAdd"
             android:layout_width="28dp"
             android:layout_height="28dp"
             android:layout_weight="1"
-            android:src="@drawable/ic_add"
-            />
+            android:src="@drawable/ic_add"/>
 
-        <Space
-            android:layout_width="60dp"
-            android:layout_height="wrap_content" />
+        <Space android:layout_width="60dp" android:layout_height="wrap_content"/>
 
         <ImageView
             android:id="@+id/btnProfile"
             android:layout_width="28dp"
             android:layout_height="28dp"
             android:layout_weight="1"
-            android:src="@drawable/ic_prof"
-            />
+            android:src="@drawable/ic_prof"/>
 
     </LinearLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

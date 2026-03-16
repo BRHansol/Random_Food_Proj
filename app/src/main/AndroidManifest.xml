@@ -13,17 +13,18 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Random_Food_proj">
+
         <activity
-            android:name=".HistoryActivity"
+            android:name=".UserListActivity"
             android:exported="false" />
         <activity
-            android:name=".favorite"
+            android:name=".EditListActivity"
             android:exported="false" />
         <activity
-            android:name=".MymenuList"
+            android:name=".CreateListActivity"
             android:exported="false" />
         <activity
-            android:name=".data.FoodActivity"
+            android:name=".ProfileActivity"
             android:exported="false" />
         <activity
             android:name=".ResultRandomActivity"
@@ -33,9 +34,6 @@
             android:exported="false" />
         <activity
             android:name=".RandomActivity"
-            android:exported="false" />
-        <activity
-            android:name=".AddMenuActivity"
             android:exported="false" />
         <activity
             android:name=".HomeActivity"

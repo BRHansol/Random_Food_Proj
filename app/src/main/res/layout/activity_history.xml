@@ -1,109 +1,131 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#FFF3E6">
-    <!-- Header -->
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="120dp">
+    android:background="#FFF3E6"
+    tools:context=".ProfileActivity" >
 
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:src="@drawable/b1"
-            android:scaleType="centerCrop"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:text="MY Menu"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:gravity="center"/>
-    </FrameLayout>
-    <!-- Tabs -->
     <LinearLayout
-        android:id="@+id/linearLayout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:padding="10dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/frameLayout">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <Button
-            android:id="@+id/btnMenu"
-            android:layout_width="120dp"
-            android:layout_height="48dp"
-            android:backgroundTint="#E0D5C9"
-            android:text="เมนูของคุณ" />
-
-        <Button
-            android:id="@+id/btnFavorite"
-            android:layout_width="130dp"
-            android:layout_height="48dp"
-            android:layout_marginStart="5dp"
-            android:backgroundTint="#DDD"
-            android:text="รายการโปรด" />
-
-        <Button
-            android:id="@+id/btnHistory"
-            android:layout_width="120dp"
-            android:layout_height="48dp"
-            android:layout_marginStart="5dp"
-            android:backgroundTint="#E08A5B"
-            android:text="ประวัติ"
-            android:textColor="#000" />
-    </LinearLayout>
-
-
-    <!-- Card History -->
-    <androidx.cardview.widget.CardView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:layout_margin="15dp"
-        app:cardCornerRadius="15dp"
-        app:cardElevation="4dp"
-        android:backgroundTint="#E8D6BF">
-
-        <!-- RecyclerView -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerHistory"
+        <FrameLayout
+            android:id="@+id/frameLayout"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:padding="10dp"
-            tools:listitem="@layout/item_history"/>
+            android:layout_height="120dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
-    </androidx.cardview.widget.CardView>
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/b1" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="ประวัติการสุ่ม"
+                android:textColor="#000"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+
+        <!-- Tabs -->
+        <LinearLayout
+            android:id="@+id/linearLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="10dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/frameLayout">
+
+            <Button
+                android:id="@+id/btnMenu"
+                android:layout_width="120dp"
+                android:layout_height="48dp"
+                android:backgroundTint="#DDD"
+                android:text="เมนูของคุณ" />
+
+            <Button
+                android:id="@+id/btnFavorite"
+                android:layout_width="130dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="5dp"
+                android:backgroundTint="#DDD"
+                android:text="รายการโปรด" />
+
+            <Button
+                android:id="@+id/btnHistory"
+                android:layout_width="120dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="5dp"
+                android:backgroundTint="#E08A5B"
+                android:text="ประวัติ"
+                android:textColor="#000"/>
+        </LinearLayout>
+        <!-- Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="15dp"
+            android:layout_marginTop="12dp"
+            android:text="ประวัติการสุ่มของคุณ"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/linearLayout" />
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginBottom="65dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <LinearLayout
+                    android:id="@+id/historyContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"/>
+
+            </LinearLayout>
+        </ScrollView>
+
+    </LinearLayout>
 
     <!-- Bottom Bar แบบง่าย -->
     <LinearLayout
         android:id="@+id/bottomBar"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="65dp"
         android:background="#FFE0C2"
         android:gravity="center"
         android:orientation="horizontal"
         android:paddingHorizontal="60dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <ImageView
             android:id="@+id/btnHome"
             android:layout_width="28dp"
             android:layout_height="28dp"
             android:layout_weight="1"
-            android:src="@drawable/ic_home" />
+            android:src="@drawable/ic_home"
+            />
 
         <Space
             android:layout_width="60dp"
@@ -114,7 +136,8 @@
             android:layout_width="28dp"
             android:layout_height="28dp"
             android:layout_weight="1"
-            android:src="@drawable/ic_add" />
+            android:src="@drawable/ic_add"
+            />
 
         <Space
             android:layout_width="60dp"
@@ -125,7 +148,8 @@
             android:layout_width="28dp"
             android:layout_height="28dp"
             android:layout_weight="1"
-            android:src="@drawable/ic_prof" />
+            android:src="@drawable/ic_prof"
+            />
 
     </LinearLayout>
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

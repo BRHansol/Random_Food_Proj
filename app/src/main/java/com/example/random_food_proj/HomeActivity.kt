@@ -5,10 +5,10 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageView
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.activity.enableEdgeToEdge
 
 class HomeActivity : AppCompatActivity() {
 
@@ -26,22 +26,51 @@ class HomeActivity : AppCompatActivity() {
         setupCategoryButtons()
         setupBottomBar()
 
-        // Handle "สุ่มเลยไม่ต้องคิด!" Button (Random All)
+        // เมนูของคุณ → UserListActivity
+        findViewById<FrameLayout>(R.id.btnMyMenu)?.setOnClickListener {
+            startActivity(Intent(this, UserListActivity::class.java))
+        }
+
+        // สุ่มทั้งหมด
         findViewById<Button>(R.id.btnRandom_Ran)?.setOnClickListener {
             val intent = Intent(this, ResultRandomActivity::class.java)
-            // Tell the result page to random from "everything"
             intent.putExtra("mode", "RANDOM_ALL")
+            startActivity(intent)
+        }
+
+        // สุ่มจากรายการโปรด
+        findViewById<FrameLayout>(R.id.btnFav)?.setOnClickListener {
+            val favorites = getFavoriteList()
+            if (favorites.isEmpty()) {
+                android.widget.Toast.makeText(
+                    this,
+                    "ยังไม่มีรายการโปรด",
+                    android.widget.Toast.LENGTH_SHORT
+                ).show()
+                return@setOnClickListener
+            }
+            val intent = Intent(this, ResultRandomActivity::class.java)
+            intent.putExtra("mode", "RANDOM_FAV")
+            intent.putStringArrayListExtra("selected_foods", ArrayList(favorites))
             startActivity(intent)
         }
     }
 
+    private fun getFavoriteList(): List<String> {
+        val prefs = getSharedPreferences("favorite_prefs", MODE_PRIVATE)
+        return prefs.getStringSet("favorites", emptySet())
+            ?.toList()
+            ?.sorted()
+            ?: emptyList()
+    }
+
     private fun setupCategoryButtons() {
         val categories = mapOf(
-            R.id.btnclean_food to "อาหารคลีน",
-            R.id.btnthai_food to "อาหารไทย",
-            R.id.btnjp_food to "อาหารญี่ปุ่น",
-            R.id.btnvegen_food to "อาหารเจ",
-            R.id.btncn_food to "อาหารจีน",
+            R.id.btnclean_food   to "อาหารคลีน",
+            R.id.btnthai_food    to "อาหารไทย",
+            R.id.btnjp_food      to "อาหารญี่ปุ่น",
+            R.id.btnvegen_food   to "อาหารเจ",
+            R.id.btncn_food      to "อาหารจีน",
             R.id.btnitalian_food to "อาหารอิตาลี"
         )
 
@@ -56,17 +85,13 @@ class HomeActivity : AppCompatActivity() {
 
     private fun setupBottomBar() {
         findViewById<ImageView>(R.id.btnAdd)?.setOnClickListener {
-            val intent = Intent(this, AddMenuActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, CreateListActivity::class.java))
         }
-
         findViewById<ImageView>(R.id.btnHome)?.setOnClickListener {
-            // Already on Home
+            // อยู่หน้านี้อยู่แล้ว
         }
-
         findViewById<ImageView>(R.id.btnProfile)?.setOnClickListener {
-            val intent = Intent(this, MymenuList::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, ProfileActivity::class.java))
         }
     }
 }

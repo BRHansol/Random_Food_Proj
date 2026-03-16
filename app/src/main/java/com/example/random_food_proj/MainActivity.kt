@@ -7,7 +7,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.random_food_proj.data.FoodActivity
 
 class MainActivity : AppCompatActivity() {
     var btnStart : Button? = null

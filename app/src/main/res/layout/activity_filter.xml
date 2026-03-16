@@ -2,6 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F4EFEA">
@@ -25,33 +26,31 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <!-- Back -->
             <ImageView
                 android:id="@+id/icBack"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="16dp"
-                app:srcCompat="@drawable/ic_back1"
+                android:layout_marginStart="28dp"
+                android:layout_marginTop="44dp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"/>
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@drawable/ic_back1" />
 
-            <!-- Title -->
             <TextView
                 android:id="@+id/txtTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="44dp"
                 android:text="FILTER"
+                android:textColor="#000"
                 android:textSize="28sp"
                 android:textStyle="bold"
-                android:textColor="#000"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginBottom="16dp"/>
+                app:layout_constraintHorizontal_bias="0.498"
+                app:layout_constraintStart_toStartOf="parent" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-
     </FrameLayout>
 
     <!-- CARD CONTAINER -->
@@ -77,96 +76,246 @@
                 android:orientation="vertical"
                 android:padding="20dp">
 
+                <!-- หัวข้อและปุ่มล้าง -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:text="ตัวกรอง"
+                        android:textSize="20sp"
+                        android:textStyle="bold"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnClearFilter"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:text="ล้างตัวกรอง"
+                        android:textColor="#E28A57"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#DDD"
+                    android:layout_marginBottom="16dp"/>
+
                 <!-- ระดับความเผ็ด -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
                     android:text="ระดับความเผ็ด"
                     android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp"/>
+                    android:textStyle="bold"/>
 
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginBottom="20dp">
+                    android:layout_marginBottom="20dp"
+                    android:orientation="horizontal">
 
                     <CheckBox
+                        android:id="@+id/cbSpicy"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:id="@+id/cbSpicy"
                         android:text="เผ็ด"/>
 
                     <CheckBox
+                        android:id="@+id/cbNotSpicy"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:id="@+id/cbNotSpicy"
-                        android:text="ไม่เผ็ด"
-                        android:layout_marginStart="16dp"/>
+                        android:layout_marginStart="16dp"
+                        android:text="ไม่เผ็ด"/>
                 </LinearLayout>
 
                 <!-- ประเภทเนื้อสัตว์ -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
                     android:text="ประเภทเนื้อสัตว์"
                     android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp"/>
+                    android:textStyle="bold"/>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:layout_marginBottom="20dp">
 
+                    <!-- แถว 1: หมู ไก่ เนื้อ กุ้ง -->
                     <LinearLayout
-                        android:orientation="horizontal"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content">
-
-                        <CheckBox android:id="@+id/cbPork" android:text="หมู" android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"/>
-                        <CheckBox android:id="@+id/cbChicken" android:text="ไก่" android:layout_marginStart="16dp" android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"/>
-                        <CheckBox android:id="@+id/cbBeef" android:text="เนื้อ" android:layout_marginStart="16dp" android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"/>
-                        <CheckBox android:id="@+id/cbShrimp" android:text="กุ้ง" android:layout_marginStart="16dp" android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"/>
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:orientation="horizontal"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp">
+                        android:orientation="horizontal">
 
-                        <CheckBox android:id="@+id/cbSquid" android:text="หมึก" android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"/>
-                        <CheckBox android:id="@+id/cbFish" android:text="ปลา" android:layout_marginStart="16dp" android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"/>
-                        <CheckBox android:id="@+id/cbSeafood" android:text="รวมทะเล" android:layout_marginStart="16dp" android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"/>
-                        <CheckBox android:id="@+id/cbVegetarian" android:text="ไม่มีเนื้อสัตว์" android:layout_marginStart="16dp" android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"/>
+                        <CheckBox
+                            android:id="@+id/cbPork"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="หมู"/>
+
+                        <CheckBox
+                            android:id="@+id/cbChicken"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:text="ไก่"/>
+
+                        <CheckBox
+                            android:id="@+id/cbBeef"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:text="เนื้อ"/>
+
+                        <CheckBox
+                            android:id="@+id/cbShrimp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:text="กุ้ง"/>
+                    </LinearLayout>
+
+                    <!-- แถว 2: หมึก ปลา รวมทะเล -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <CheckBox
+                            android:id="@+id/cbSquid"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="หมึก"/>
+
+                        <CheckBox
+                            android:id="@+id/cbFish"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:text="ปลา"/>
+
+                        <CheckBox
+                            android:id="@+id/cbSeafood"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:text="รวมทะเล"/>
+                    </LinearLayout>
+
+                    <!-- แถว 3: ไม่มีเนื้อสัตว์ -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <CheckBox
+                            android:id="@+id/cbVegetarian"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ไม่มีเนื้อสัตว์"/>
                     </LinearLayout>
 
                 </LinearLayout>
 
+                <!-- ประเภทอาหาร -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="ประเภทอาหาร"
+                    android:textSize="18sp"
+                    android:textStyle="bold"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="20dp">
+
+                    <!-- แถว 1: ข้าว เส้น ซุป -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <CheckBox
+                            android:id="@+id/cbRice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ข้าว"/>
+
+                        <CheckBox
+                            android:id="@+id/cbNoodle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:text="เส้น"/>
+
+                        <CheckBox
+                            android:id="@+id/cbSoup"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:text="ซุป"/>
+                    </LinearLayout>
+
+                    <!-- แถว 2: ทอด ผัด ย่าง -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <CheckBox
+                            android:id="@+id/cbFried"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ทอด"/>
+
+                        <CheckBox
+                            android:id="@+id/cbStirFry"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:text="ผัด"/>
+
+                        <CheckBox
+                            android:id="@+id/cbGrilled"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:text="ย่าง"/>
+                    </LinearLayout>
+                </LinearLayout>
+
                 <!-- ปุ่มบันทึก -->
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSaveFilter"
                     android:layout_width="match_parent"
                     android:layout_height="55dp"
+                    android:layout_marginTop="24dp"
+                    android:backgroundTint="#E28A57"
                     android:text="บันทึกรายการ"
                     android:textColor="#FFFFFF"
-                    android:backgroundTint="#E28A57"
-                    android:layout_marginTop="40dp"/>
+                    app:cornerRadius="28dp" />
 
             </LinearLayout>
-
         </ScrollView>
-
     </androidx.cardview.widget.CardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

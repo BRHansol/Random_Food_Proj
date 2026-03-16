@@ -1,8 +1,6 @@
-package com.example.random_food_proj.data
+package com.example.random_food_proj.model
 
 data class HistoryModel(
-
-    val type:Int,
-    val text:String
-
+    val foodName: String,
+    val timestamp: Long
 )

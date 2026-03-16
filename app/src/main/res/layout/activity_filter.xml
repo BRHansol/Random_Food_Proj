@@ -34,7 +34,7 @@
                 android:layout_marginTop="44dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/ic_back1" />
+                app:srcCompat="@drawable/ic_back1"/>
 
             <TextView
                 android:id="@+id/txtTitle"
@@ -47,8 +47,7 @@
                 android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.498"
-                app:layout_constraintStart_toStartOf="parent" />
+                app:layout_constraintStart_toStartOf="parent"/>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </FrameLayout>
@@ -101,7 +100,7 @@
                         android:text="ล้างตัวกรอง"
                         android:textColor="#E28A57"
                         android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"/>
                 </RelativeLayout>
 
                 <View
@@ -154,7 +153,6 @@
                     android:orientation="vertical"
                     android:layout_marginBottom="20dp">
 
-                    <!-- แถว 1: หมู ไก่ เนื้อ กุ้ง -->
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -188,7 +186,6 @@
                             android:text="กุ้ง"/>
                     </LinearLayout>
 
-                    <!-- แถว 2: หมึก ปลา รวมทะเล -->
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -216,7 +213,6 @@
                             android:text="รวมทะเล"/>
                     </LinearLayout>
 
-                    <!-- แถว 3: ไม่มีเนื้อสัตว์ -->
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -229,7 +225,6 @@
                             android:layout_height="wrap_content"
                             android:text="ไม่มีเนื้อสัตว์"/>
                     </LinearLayout>
-
                 </LinearLayout>
 
                 <!-- ประเภทอาหาร -->
@@ -247,7 +242,6 @@
                     android:orientation="vertical"
                     android:layout_marginBottom="20dp">
 
-                    <!-- แถว 1: ข้าว เส้น ซุป -->
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -274,7 +268,6 @@
                             android:text="ซุป"/>
                     </LinearLayout>
 
-                    <!-- แถว 2: ทอด ผัด ย่าง -->
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -301,6 +294,20 @@
                             android:layout_marginStart="16dp"
                             android:text="ย่าง"/>
                     </LinearLayout>
+
+                    <!-- แถว 3: อื่นๆ -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <CheckBox
+                            android:id="@+id/cbOther"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="อื่นๆ"/>
+                    </LinearLayout>
                 </LinearLayout>
 
                 <!-- ปุ่มบันทึก -->
@@ -312,7 +319,7 @@
                     android:backgroundTint="#E28A57"
                     android:text="บันทึกรายการ"
                     android:textColor="#FFFFFF"
-                    app:cornerRadius="28dp" />
+                    app:cornerRadius="28dp"/>
 
             </LinearLayout>
         </ScrollView>

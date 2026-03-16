@@ -97,6 +97,7 @@ class RandomActivity : AppCompatActivity() {
         if (prefs.getBoolean("fried", false))    type.add("ทอด")
         if (prefs.getBoolean("stir_fry", false)) type.add("ผัด")
         if (prefs.getBoolean("grilled", false))  type.add("ย่าง")
+        if (prefs.getBoolean("other", false)) type.add("อื่นๆ")
 
         viewModel.setFilter(filterSpicy, meat, type)
     }
